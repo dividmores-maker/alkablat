@@ -2,6 +2,11 @@
 <html lang="ar" dir="rtl">
 
 <head>
+    <!-- Firebase App (core) -->
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+    <!-- Firebase Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-database-compat.js"></script>
+
     ...
     <style>
         body::before {
@@ -19,11 +24,7 @@
             z-index: 0;
         }
     </style>
-    <!-- Firebase App (الأساسي) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <!-- Firebase Database -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-
+    ...
 </head>
 
 <meta charset="utf-8" />
@@ -543,7 +544,6 @@
             </div>
         </div>
     </div>
-    <div id="scoreboard"></div>
 
     <!-- MAIN APP (محتوى التطبيق الأصلي) -->
     <div id="appContainer" class="hidden">
@@ -565,6 +565,12 @@
                 <button class="tabbtn active" data-tab="tab-groups">🏁 تقسيم المجموعات</button>
                 <button class="tabbtn" data-tab="tab-bracket">🌳 شجرة الكأس</button>
                 <button class="tabbtn" data-tab="tab-dashboard">📊 الداشبورد</button>
+                <div id="finalWinnerCard" class="card" style="display:none; text-align:center;">
+                    <h3>🏆 الفائز بالنهائي</h3>
+                    <img id="finalTrophyImg" src="trophy.png" style="width:100px; opacity:0.8; margin:10px 0;">
+                    <div id="finalWinnerName" style="font-size:20px; font-weight:700; color:var(--accent)"></div>
+                </div>
+
             </div>
 
             <div class="actions">
@@ -1161,6 +1167,13 @@
                     recomputeTeamsFromMatches();
                     const winner = slot.hg > slot.ag ? slot.home : (slot.hg < slot.ag ? slot.away : null);
                     if (winner) advanceKnockout(slot.id, winner);
+                    const winnerCard = document.getElementById('finalWinnerCard');
+                    const winnerNameEl = document.getElementById('finalWinnerName');
+                    if (winnerCard && winnerNameEl) {
+                        winnerNameEl.textContent = winner;
+                        winnerCard.style.display = 'block';
+                    }
+
                     saveState();
                     renderBracketArea();
                     renderDashboard();
@@ -1266,11 +1279,23 @@
         if (tbDash) tbDash.addEventListener('click', () => renderDashboard());
 
         /* ===== End of embedded original app code ===== */
+
     </script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC07fg1eWmIlWhq-aVKwIE3YJEsDl8oH_M",
+            authDomain: "divid-mores.firebaseapp.com",
+            databaseURL: "https://divid-mores-default-rtdb.firebaseio.com",
+            projectId: "divid-mores",
+            storageBucket: "divid-mores.firebasestorage.app",
+            messagingSenderId: "96902794085",
+            appId: "1:96902794085:web:38711681e4f7251cbf2f8c"
+        };
 
-    <script src="app.js"></script>
-
-    <div id="scoreboard"></div>
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+    </script>
 
 </body>
 
